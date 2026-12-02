@@ -35,7 +35,7 @@
     <div><dt>Role</dt><dd>Creator &amp; Technical Lead</dd></div>
     <div><dt>Type</dt><dd>Browser‑based CFD tool</dd></div>
     <div><dt>Built with</dt><dd>JavaScript, AI‑assisted development</dd></div>
-    <div><dt>Status</dt><dd>Live, in active development</dd></div>
+    <div><dt>Status</dt><dd>Live & in active development</dd></div>
     </dl>
   </div>
 </section>
@@ -52,10 +52,10 @@
 <p>It runs entirely in the browser, with nothing to install.</p>
 
 <h2 id="why">Why I Built It</h2>
-<p>Phase‑field simulation software is powerful, but it’s hard to get your hands on. The leading tools are expensive or require an institutional license, and the free ones usually assume programming experience, so the learning curve is steep. I wanted a lightweight way to show the core idea of my research, that geometry and wettability can steer droplets, to people who don’t run CFD for a living.</p>
+<p>Phase‑field simulation software are powerful, but it’s hard to get your hands on. The leading tools are expensive or require an institutional license, and the free ones usually assume programming experience, so the learning curve is steep. I wanted a lightweight way to show the core idea of my research, that geometry and wettability can steer droplets, to people who don’t run CFD for a living.</p>
 <h2 id="how">How It Works</h2>
 <p>Users set up a 2D microchannel in the browser: geometry and mesh, inlets and outlets, fluid properties (water and cyclohexane by default), and wall wettability, including a contact angle that can vary along each wall, which is the same idea as my dissertation’s gradient channels. Then they watch the interface, velocity, and pressure fields evolve in real time.</p>
-<p>Under the hood, it couples the Cahn–Hilliard phase‑field equation with incompressible Navier–Stokes, using the same formulation as COMSOL’s two‑phase phase‑field interface so the results can be compared directly. Field data can be exported as CSV.</p>
+<p>Under the hood, it couples the Cahn–Hilliard phase‑field equation with incompressible Navier–Stokes equations. Field data can be exported as CSV.</p>
 <p>I validated it against standard benchmark cases: pressure‑driven channel flow, the pressure jump across a static droplet, and droplets resting on surfaces at set contact angles. All matched theory closely.</p>
 <h2 id="learned">What I learned</h2>
 <p>This project became a case of learning by building. To get the simulator right, I had to understand the Cahn–Hilliard and Navier–Stokes equations far more deeply than any software manual had taught me: how the interface forms, how the two fluids are coupled, and how each term shapes the flow. I came away with a much clearer picture of the physics behind my own research.</p>
@@ -84,7 +84,7 @@
 <section class="next-case">
   <div class="wrap">
     <p class="meta" style="margin:0 0 .3rem">Next project</p>
-    <a href="alcohol-to-jet.html">Microchannel reactors for sustainable aviation fuel</a>
+    <a href="alcohol-to-jet.html">Microchannel Reactors for Sustainable Aviation Fuel</a>
   </div>
 </section>
 </main>
