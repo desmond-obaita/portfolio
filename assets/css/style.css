@@ -349,3 +349,10 @@ img.portrait {
 @media (max-width: 820px) {
   .channel img { max-height: 240px; }
 }
+
+/* Results tables in case studies */
+.results-table { width: 100%; max-width: 760px; border-collapse: collapse; margin: 1.5rem 0; font-family: var(--sans); font-size: 0.95rem; }
+.results-table th, .results-table td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--line); }
+.results-table thead th { background: var(--panel); font-weight: 600; }
+.results-table tbody tr:nth-child(even) { background: #fff; }
+@media (max-width: 820px) { .results-table { font-size: 0.85rem; } .results-table th, .results-table td { padding: 0.5rem; } }

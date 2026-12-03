@@ -41,7 +41,7 @@
 </section>
 <section class="case-body">
   <div class="wrap">
-    <aside aria-label="On this page"><a href="#try">Try It</a><a href="#why">Why I Built It</a><a href="#how">How It Works</a><a href="#learned">What I Learned</a><a href="#feedback">Share Your Feedback</a></aside>
+    <aside aria-label="On this page"><a href="#try">Try It</a><a href="#why">Why I Built It</a><a href="#how">How It Works</a><a href="#verification">Verification</a><a href="#learned">What I Learned</a><a href="#feedback">Share Your Feedback</a></aside>
     <article>
 <h2 id="try">Try It</h2>
 
@@ -52,11 +52,33 @@
 <p>It runs entirely in the browser, with nothing to install.</p>
 
 <h2 id="why">Why I Built It</h2>
-<p>Phase‑field simulation software are powerful, but it’s hard to get your hands on. The leading tools are expensive or require an institutional license, and the free ones usually assume programming experience, so the learning curve is steep. I wanted a lightweight way to show the core idea of my research, that geometry and wettability can steer droplets, to people who don’t run CFD for a living.</p>
+<p>Phase‑field simulation softwares are powerful, but it’s hard to get your hands on. The leading tools are expensive or require an institutional license, and the free ones usually assume programming experience, so the learning curve is steep. I wanted a lightweight way to show the core idea of my research, that geometry and wettability can steer droplets, to people who don’t run CFD for a living.</p>
 <h2 id="how">How It Works</h2>
 <p>Users set up a 2D microchannel in the browser: geometry and mesh, inlets and outlets, fluid properties (water and cyclohexane by default), and wall wettability, including a contact angle that can vary along each wall, which is the same idea as my dissertation’s gradient channels. Then they watch the interface, velocity, and pressure fields evolve in real time.</p>
 <p>Under the hood, it couples the Cahn–Hilliard phase‑field equation with incompressible Navier–Stokes equations. Field data can be exported as CSV.</p>
-<p>I validated it against standard benchmark cases: pressure‑driven channel flow, the pressure jump across a static droplet, and droplets resting on surfaces at set contact angles. All matched theory closely.</p>
+<p>I verified it against standard benchmark cases: pressure‑driven channel flow, the pressure jump across a static droplet, and droplets resting on surfaces at set contact angles. All matched theory closely.</p>
+<h2 id="verification">Verification</h2>
+<p>Before trusting the simulator, I checked it against problems with known exact answers. If the code is correct, the error should shrink in a predictable way as the grid gets finer, and the results should match theory.</p>
+
+<figure>
+  <img src="../assets/img/simulator-poiseuille.jpg" alt="Log-log plot of relative error versus grid spacing for Poiseuille flow. Velocity profile and pressure gradient errors fall from about 1.96% at 20 micrometres to 0.12% at 5 micrometres, following a slope-2 reference line. Observed order is about 1.99.">
+  <figcaption>Poiseuille flow convergence: each time the grid spacing is halved, the error drops about four times, matching the second‑order accuracy.</figcaption>
+</figure>
+
+<table class="results-table">
+  <thead>
+    <tr><th scope="col">Benchmark</th><th scope="col">What it tests</th><th scope="col">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Poiseuille flow</td><td>Pressure‑driven flow in a channel</td><td>Order of accuracy 1.99 (target 2)</td></tr>
+    <tr><td>Laplace pressure</td><td>Pressure jump across a droplet</td><td>Within 2% of theory</td></tr>
+    <tr><td>Contact angle, 60°</td><td>Droplet wetting a surface</td><td>57.9°</td></tr>
+    <tr><td>Contact angle, 120°</td><td>Droplet on a non‑wetting surface</td><td>119.5°</td></tr>
+    <tr><td>Mass conservation</td><td>No fluid lost or created</td><td>Round‑off level</td></tr>
+  </tbody>
+</table>
+
+<p>In plain terms: the simulator reproduces textbook results, its accuracy improves at the rate the math predicts, and it doesn't lose fluid along the way.</p>
 <h2 id="learned">What I learned</h2>
 <p>This project became a case of learning by building. To get the simulator right, I had to understand the Cahn–Hilliard and Navier–Stokes equations far more deeply than any software manual had taught me: how the interface forms, how the two fluids are coupled, and how each term shapes the flow. I came away with a much clearer picture of the physics behind my own research.</p>
 <p>It also pulled me into new territory. Working on a website meant learning to read and edit HTML, CSS, and JavaScript, which I’m still building on. Most of all, it reinforced a habit I bring to every model: understand the physics fully, then check every result against something you know is true</p>
