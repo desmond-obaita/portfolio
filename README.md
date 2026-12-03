@@ -7,6 +7,6 @@ process modeling and microscale process intensification.
 This site highlights my research, my internship at Duranium, my interactive
 two-phase microflow simulator website and my research collaboration project with PNNL.
 
-Built by hand with HTML, CSS, and JavaScript, and hosted on GitHub Pages.
+Built with HTML, CSS and JavaScript and hosted on GitHub Pages.
 
 **Contact:** obaitadesmond12@gmail.com · [LinkedIn]: **[https://www.linkedin.com/in/desmond-obaita-027482165/]**
